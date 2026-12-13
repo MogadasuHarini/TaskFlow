@@ -31,6 +31,7 @@ function App() {
   const [tasks, setTasks] = useState([]);
   const [newTask, setNewTask] = useState("");
   const [filter, setFilter] = useState("All");
+  const [search, setSearch] = useState("");
 
   const [loading, setLoading] = useState(false);
   const [authLoading, setAuthLoading] = useState(false);
@@ -195,7 +196,10 @@ function App() {
   const addTask = async (e) => {
     e.preventDefault();
 
-    if (!newTask.trim()) return;
+    if (!newTask.trim()) {
+      setError("Task title cannot be empty or contain only spaces.");
+      return;
+    }
 
     try {
       setError("");
@@ -310,11 +314,16 @@ function App() {
     (task) => task.completed
   ).length;
 
-  const filteredTasks = tasks.filter((task) => {
-    if (filter === "Active") return !task.completed;
-    if (filter === "Completed") return task.completed;
-    return true;
-  });
+  const filteredTasks = tasks
+    .filter((task) => {
+      if (filter === "Active") return !task.completed;
+      if (filter === "Completed") return task.completed;
+      return true;
+    })
+    .filter((task) => {
+      if (search.trim() === "") return true;
+      return task.title.toLowerCase().includes(search.toLowerCase());
+    });
 
   return (
     <div className="app">
@@ -517,6 +526,16 @@ function App() {
                   </button>
                 ))}
               </div>
+
+              <div className="search-box">
+                <input
+                  type="text"
+                  placeholder="Search tasks..."
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  className="search-input"
+                />
+              </div>
             </div>
 
             <div className="task-list">
@@ -526,7 +545,9 @@ function App() {
 
               ) : filteredTasks.length === 0 ? (
                 <p className="empty">
-                  No tasks found. Add a new task!
+                  {search.trim() !== ""
+                    ? "No tasks match your search."
+                    : "No tasks found. Add a new task!"}
                 </p>
 
               ) : (

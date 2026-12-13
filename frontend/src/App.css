@@ -133,6 +133,21 @@ body {
   border-color: #243b70;
 }
 
+.search-box {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.search-input {
+  padding: 9px 14px;
+  border: 1px solid #ddd;
+  background: white;
+  border-radius: 7px;
+  font-size: 14px;
+  outline: none;
+}
+
 .task-list {
   margin-top: 15px;
 }
