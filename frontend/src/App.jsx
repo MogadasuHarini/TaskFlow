@@ -3,8 +3,10 @@ import { useEffect, useState } from "react";
 import "./App.css";
 
 // Local development and online deployment API URL
+// Local development and online deployment API URL
 const API_URL =
-  import.meta.env.VITE_API_URL || "http://localhost:5000/api";
+  import.meta.env.VITE_API_URL ||
+  "https://taskflow-backend-jc8g.onrender.com/api";
 
 function getSavedUser() {
   try {
