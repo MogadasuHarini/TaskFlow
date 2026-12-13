@@ -76,7 +76,10 @@ app.post("/api/auth/register", async (req, res) => {
       });
     }
 
-    if (password.length < 8 || Buffer.byteLength(password, "utf8") > 72) {
+    if (
+      password.length < 8 ||
+      Buffer.byteLength(password, "utf8") > 72
+    ) {
       return res.status(400).json({
         message: "Password must be 8 to 72 bytes",
       });
@@ -402,7 +405,8 @@ async function startServer() {
 
     console.log("MongoDB Connected Successfully!");
 
-    app.listen(PORT, () => {
+    // Deployment-ready server binding
+    app.listen(PORT, "0.0.0.0", () => {
       console.log(`Server running on port ${PORT}`);
     });
 

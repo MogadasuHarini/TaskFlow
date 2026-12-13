@@ -2,7 +2,9 @@
 import { useEffect, useState } from "react";
 import "./App.css";
 
-const API_URL = "http://localhost:5000/api";
+// Local development and online deployment API URL
+const API_URL =
+  import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
 function getSavedUser() {
   try {
@@ -146,19 +148,16 @@ function App() {
       }
 
       // Login after registration, or normal login
-      const loginResponse = await fetch(
-        `${API_URL}/auth/login`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            email,
-            password,
-          }),
-        }
-      );
+      const loginResponse = await fetch(`${API_URL}/auth/login`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          email,
+          password,
+        }),
+      });
 
       const loginData = await loginResponse.json();
 
@@ -498,7 +497,6 @@ function App() {
             )}
 
             <div className="task-heading">
-
               <h2>My Tasks</h2>
 
               <div className="filters">
@@ -517,7 +515,6 @@ function App() {
                   </button>
                 ))}
               </div>
-
             </div>
 
             <div className="task-list">
