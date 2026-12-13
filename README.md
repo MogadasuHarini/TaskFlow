@@ -57,26 +57,28 @@ TaskFlow/
 │   ├── src/
 │   ├── package.json
 │   └── index.html
-└── .gitignore
+├── .gitignore
+├── README.md
+└── CODEZERO_AI_USAGE.md
 ```
 
 ## Installation and Setup
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/MogadasuHarini/TaskFlow.git
 cd TaskFlow
 ```
 
-### 2. Set up the backend
+### 2. Backend Setup
 
 ```bash
 cd backend
 npm install
 ```
 
-Create a `.env` file inside the backend folder with:
+Create a `.env` file inside the backend folder and add:
 
 ```env
 PORT=5000
@@ -84,15 +86,17 @@ MONGO_URI=your_mongodb_connection_string
 JWT_SECRET=your_secret_key
 ```
 
+Replace the placeholder values with your own credentials. Never upload your `.env` file to GitHub.
+
 Start the backend:
 
 ```bash
 npm start
 ```
 
-### 3. Set up the frontend
+### 3. Frontend Setup
 
-Open another terminal:
+Open another terminal from the TaskFlow project folder:
 
 ```bash
 cd frontend
@@ -108,12 +112,14 @@ Make sure the frontend API configuration points to your running backend.
 
 | Method | Endpoint | Description |
 |---|---|---|
-| POST | /api/auth/register | Register a user |
-| POST | /api/auth/login | Login |
-| GET | /api/tasks | Get user tasks |
-| POST | /api/tasks | Create a task |
-| PATCH | /api/tasks/:id | Update a task |
-| DELETE | /api/tasks/:id | Delete a task |
+| POST | `/api/auth/register` | Register a new user |
+| POST | `/api/auth/login` | Login user |
+| GET | `/api/tasks` | Get user's tasks |
+| POST | `/api/tasks` | Create a task |
+| PATCH | `/api/tasks/:id` | Update a task |
+| DELETE | `/api/tasks/:id` | Delete a task |
+
+Protected task routes require a valid JWT bearer token.
 
 ## Security
 
@@ -121,15 +127,16 @@ Make sure the frontend API configuration points to your running backend.
 - JWT is used for authentication.
 - Task operations are restricted to the authenticated user.
 - Environment variables are used for sensitive configuration.
-- `.env` files are excluded using `.gitignore`.
-
-**Important:** Never commit passwords, database connection strings, JWT secrets, or other credentials to GitHub.
+- `.env` files and `node_modules` are excluded using `.gitignore`.
+- Never commit passwords, database connection strings, JWT secrets, or other credentials to GitHub.
 
 ## Development and AI Usage
 
 CodeZero AI was used as a development assistance tool for selected activities, including project architecture analysis, task search functionality, and task form validation.
 
 The generated changes were reviewed and manually tested during development.
+
+For details, see [CODEZERO_AI_USAGE.md](CODEZERO_AI_USAGE.md).
 
 ## Author
 
