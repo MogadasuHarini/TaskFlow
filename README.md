@@ -22,12 +22,14 @@ TaskFlow is a full-stack task management application built using the MERN stack.
 ## Technologies Used
 
 **Frontend**
+
 - React
 - Vite
 - JavaScript
 - CSS
 
 **Backend**
+
 - Node.js
 - Express.js
 - MongoDB
@@ -36,6 +38,7 @@ TaskFlow is a full-stack task management application built using the MERN stack.
 - bcryptjs
 
 **Deployment**
+
 - Render
 - MongoDB Atlas
 
@@ -108,16 +111,27 @@ Open the local URL displayed by Vite in your browser.
 
 Make sure the frontend API configuration points to your running backend.
 
+## Application Architecture
+
+TaskFlow follows a client-server architecture.
+
+- **Frontend:** React provides the user interface and handles user interactions.
+- **Backend:** Node.js and Express.js provide REST API endpoints.
+- **Database:** MongoDB stores user and task information.
+- **Authentication:** JWT is used to authenticate users and protect task-related routes.
+
+The frontend communicates with the backend through HTTP requests, and the backend interacts with MongoDB using Mongoose.
+
 ## API Endpoints
 
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | `/api/auth/register` | Register a new user |
-| POST | `/api/auth/login` | Login user |
-| GET | `/api/tasks` | Get user's tasks |
-| POST | `/api/tasks` | Create a task |
-| PATCH | `/api/tasks/:id` | Update a task |
-| DELETE | `/api/tasks/:id` | Delete a task |
+| Method | Endpoint             | Description         |
+| ------ | -------------------- | ------------------- |
+| POST   | `/api/auth/register` | Register a new user |
+| POST   | `/api/auth/login`    | Login               |
+| GET    | `/api/tasks`         | Get user tasks      |
+| POST   | `/api/tasks`         | Create a task       |
+| PATCH  | `/api/tasks/:id`     | Update a task       |
+| DELETE | `/api/tasks/:id`     | Delete a task       |
 
 Protected task routes require a valid JWT bearer token.
 
@@ -127,16 +141,36 @@ Protected task routes require a valid JWT bearer token.
 - JWT is used for authentication.
 - Task operations are restricted to the authenticated user.
 - Environment variables are used for sensitive configuration.
-- `.env` files and `node_modules` are excluded using `.gitignore`.
-- Never commit passwords, database connection strings, JWT secrets, or other credentials to GitHub.
+- `.env` files are excluded using `.gitignore`.
+
+**Important:** Never commit passwords, database connection strings, JWT secrets, or other credentials to GitHub.
+
+## Testing and Known Limitations
+
+### Manual Testing
+
+The following functionality was checked manually during development:
+
+- User registration and login.
+- Creating, editing, and deleting tasks.
+- Marking tasks as completed.
+- Searching tasks by title.
+- Filtering tasks by status.
+- Validating empty and whitespace-only task titles.
+
+### Known Limitations
+
+- No automated test suite is currently configured.
+- The deployed application requires an internet connection.
+- Initial loading may take longer if the free hosting service has been inactive.
 
 ## Development and AI Usage
 
-CodeZero AI was used as a development assistance tool for selected activities, including project architecture analysis, task search functionality, and task form validation.
+Code0 AI was used as a development assistance tool for selected activities, including project architecture analysis, task search functionality, and task form validation.
 
-The generated changes were reviewed and manually tested during development.
+AI-generated suggestions were reviewed, and relevant changes were manually tested.
 
-For details, see [CODEZERO_AI_USAGE.md](CODEZERO_AI_USAGE.md).
+For detailed activities, verification steps, and outcomes, see [Code0 AI Usage Documentation](CODEZERO_AI_USAGE.md).
 
 ## Author
 
@@ -146,4 +180,4 @@ GitHub: https://github.com/MogadasuHarini
 
 ---
 
-*TaskFlow – Organize your work. Achieve your goals.*
+_TaskFlow – Organize your work. Achieve your goals._
